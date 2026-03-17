@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package model_enetityclasses;
 
 import java.time.LocalDateTime;
@@ -29,12 +26,12 @@ public class User {
 
     //default constructor (constructor chaining)
     public User() {
-        this("0000","set name.","set email.","set password.",AccountType.PERSONAL,"set profile picture file path.","set bio.",LocalDateTime.now());
+        this(0,"set name.","set email.","set password.",AccountType.PERSONAL,"set profile picture file path.","set bio.",LocalDateTime.now());
         
     }
 
     //parameterised constructor
-    public User(String userId, String username, String email, String password, AccountType accountType, String profilePictureFilePath, String bio, LocalDateTime joinedDated) {
+    public User(int userId, String username, String email, String password, AccountType accountType, String profilePictureFilePath, String bio, LocalDateTime joinedDated) {
         setUserId(userId);
         setUsername(username);
         setEmail(email);
@@ -46,11 +43,11 @@ public class User {
     }
 
     //accessor and getters
-    public String getUserId() {
+    public int getUserId() {
         return userId;
     }
 
-    public void setUserId(String userId) {
+    public void setUserId(int userId) {
         this.userId = userId;
     }
 
