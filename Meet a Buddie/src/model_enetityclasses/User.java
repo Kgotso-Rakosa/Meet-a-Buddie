@@ -30,7 +30,7 @@ public class User {
         this(0,"Username not filled in.","Email addres not set.","Password not set.",AccountType.PERSONAL,"Profile picture file path not set.","Bio is not set.",LocalDateTime.now());
         
     }
-
+    
     //parameterised constructor
     public User(int userId, String username, String email, String password, AccountType accountType, String profilePictureFilePath, String bio, LocalDateTime dateJoined) {
         setUserId(userId);
@@ -41,6 +41,17 @@ public class User {
         setProfilePictureFilePath(profilePictureFilePath);
         setBio(bio);
         setDateJoined(dateJoined);
+    }
+    
+    /**Constructor for loginUserInput()
+     * This constructor will allow the method to return the user email and password only
+     * then it can be use to get the full obj
+     * @param email
+     * @param password 
+     */
+    public User(String email,String password){
+        setEmail(email);
+        setPassword(password);
     }
 
     //accessor and getters
