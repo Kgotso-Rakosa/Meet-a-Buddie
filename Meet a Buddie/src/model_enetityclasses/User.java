@@ -2,6 +2,7 @@
 package model_enetityclasses;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * User class represents a platform user.
@@ -26,12 +27,12 @@ public class User {
 
     //default constructor (constructor chaining)
     public User() {
-        this(0,"set name.","set email.","set password.",AccountType.PERSONAL,"set profile picture file path.","set bio.",LocalDateTime.now());
+        this(0,"Username not filled in.","Email addres not set.","Password not set.",AccountType.PERSONAL,"Profile picture file path not set.","Bio is not set.",LocalDateTime.now());
         
     }
 
     //parameterised constructor
-    public User(int userId, String username, String email, String password, AccountType accountType, String profilePictureFilePath, String bio, LocalDateTime joinedDated) {
+    public User(int userId, String username, String email, String password, AccountType accountType, String profilePictureFilePath, String bio, LocalDateTime dateJoined) {
         setUserId(userId);
         setUsername(username);
         setEmail(email);
@@ -116,14 +117,14 @@ public class User {
     //toString
     @Override
     public String toString(){
-        return "User class { userId" + userId +
-                ",username: "+ username +
-                ",email: "+ email+
+        return "User class { userId: " + userId +
+                ", username: "+ username +
+                ", email: "+ email+
                 ", accountType: "+ accountType+
                 ", bio: "+ bio +
-                ",date joined: "+ dateJoined+
+                ", date joined: "+ dateJoined.format(DateTimeFormatter.ofPattern("dd/MMMM/yyyy HH:mm"))+
                 ", Profile File Path: "+ profilePictureFilePath+
-                ", password: "+ password;
+                ", password: "+ password+"\n";
     }
     
 }
