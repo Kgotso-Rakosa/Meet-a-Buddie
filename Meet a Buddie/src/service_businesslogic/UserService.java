@@ -17,7 +17,7 @@ public class UserService {
     //instance variables.
     private List<User> users = new ArrayList<>();
     private int idCounter = 1;
-
+ 
     //register new User and store them.
     /**
      * User object return type method.
@@ -110,8 +110,39 @@ public class UserService {
     }
 
     //login user
-    public void loginUser() {
-
+    public User loginUser(User user) {
+        String email=user.getEmail();
+        String password=user.getPassword();
+        
+        //Validate email that it is not isEmpty/null
+        if(email.isEmpty()){
+            throw new IllegalArgumentException("Email cannot be empty.");
+        }
+        
+        //validate password
+        if(password.isEmpty()){
+            throw new IllegalArgumentException("Password cannot be empty.");
+        }
+        
+        //access user stored in users list
+        for(User userList:users){
+            
+            if(userList.getEmail().equalsIgnoreCase(email)){
+                 
+                 //check if passwords match return user
+                 if (userList.getPassword().equals(password)){
+                     return userList;
+                 }else{
+                     throw new IllegalArgumentException("Passwords do not match.");
+                 }
+                 
+            }
+                
+        }
+        
+       throw new IllegalArgumentException("Email does not exist.");
+                
+       
     }
 
     //update Profile
