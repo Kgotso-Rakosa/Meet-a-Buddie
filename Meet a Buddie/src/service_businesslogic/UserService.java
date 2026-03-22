@@ -1,7 +1,7 @@
-
 package service_businesslogic;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import model_enetityclasses.User;
@@ -9,82 +9,123 @@ import model_enetityclasses.User.AccountType;
 
 /**
  * This class handles Account /User operations
+ *
  * @author KGOTSO
  */
 public class UserService {
-    
+
     //instance variables.
-    private List<User> users=new ArrayList<>();
+    private List<User> users = new ArrayList<>();
     private int idCounter = 1;
-    
-    
-    
+
     //register new User and store them.
-    public void registerUser(String username,String email,
-                             String password,AccountType accountType,
-                             String profilePictureFilePath,String bio,
-                             LocalDateTime dateJoined
-                             ){
-        
-        /*VALIDATION:not null or empty
-        Ensure input (username, email, password,account Type) are filled(!null) or empty
-        if empty return message or throw new illegalException
-        */
-        if(username==null || username.isEmpty() || email == null ||
-           email.isEmpty() || password == null || password.isEmpty() ||
-           accountType==null ){
-            //throw exception
-            throw new IllegalArgumentException("Username,Password,Email, Account type fields must be filled.");
+    /**
+     * User object return type method.
+     * it validates user input and throws an illegalAgruementException 
+     * Ensures the password requires 8 chars 
+     * Checks if email already exists 
+     * Creates a User object then saves in in List (later to be DB)
+     *
+     * @param user
+     */
+    public void registerUser(User user) {
+
+        /*VALIDATION username
+        Username must be be null or empty
+        always check null first because "variable.isEmpty()" creates NullPointerException
+         */
+        if (user.getUsername() == null || user.getUsername().isEmpty()) {
+            throw new IllegalArgumentException("Username is not filled.");
         }
-        
-        /* 1
-        VALIDATION: password length
+
+        /*VALIDATION email
+        email address cannot be empty or null
+        always check null first because  "variable.isEmpty()" NullPointerException
+         */
+        if (user.getEmail() == null || user.getEmail().isEmpty()) {
+            throw new IllegalArgumentException("Email is not filled.");
+        }
+
+        /* VALIDATION password
+        password cannot be empty or null
+        always check null first because "variable.isEmpty()" creates NullPointerException
+         */
+        if (user.getPassword() == null || user.getPassword().isEmpty()) {
+            throw new IllegalArgumentException("Password is not filled.");
+        }
+
+        /*VALIDATION: password length
         The password must be 8 characters long
-        */
-        if(password.length() != 8){
+         */
+        if (user.getPassword().length() != 8) {
             throw new IllegalArgumentException("Password must be 8 characters long.");
         }
 
-        
-        /* 2
-        VALIDATION: DUPLICATES
+        /*VALIDATION accountType
+        user must pick one of the enum.so if not selected personal account will be automatically asigned.
+         */
+        if (user.getAccountType() == null) {
+            user.getAccountType();
+        }
+
+        /*VALIDATION profilePictureFilePath
+        ProfilePictureFilePath msg for empty field
+        always check null first because "variable.isEmpty()" creates NullPointerException
+
+         */
+        if (user.getProfilePictureFilePath() == null || user.getProfilePictureFilePath().isEmpty()) {
+            throw new IllegalArgumentException("Profile picture not set.");
+        }
+
+        /*VALIDATION bio
+        bio msg for when bio is null or empty
+        always check null first because "variable.isEmpty()" creates NullPointerException
+
+         */
+        if (user.getBio() == null || user.getBio().isEmpty()) {
+            throw new IllegalArgumentException("Bio is not set.");
+        }
+
+        /* VALIDATION: DUPLICATES
             check whether the email has been already used.
             Use the for each loop to check the email of each User object.
-        */
-        for(User user:this.users){
-            if(user.getEmail().equalsIgnoreCase(email)){
-                throw new IllegalArgumentException("This email address already exists");
+         */
+        for (User loopUser : this.users) {
+            if (loopUser.getEmail().equalsIgnoreCase(user.getEmail())) {
+                throw new IllegalArgumentException("This email address already exists.Please switch email.");
             }
         }
-        
-        /* 3
-        CREATE a user
+
+        /* CREATE a user
         idCounter will increment by one for each new User.
-        */
-        User newUser = new User(idCounter++, username, email, password, accountType, profilePictureFilePath, bio,LocalDateTime.now() );
+         */
+        User newUser = new User(idCounter++, user.getUsername(), user.getEmail(), user.getPassword(), user.getAccountType(), user.getProfilePictureFilePath(), user.getBio(), LocalDateTime.now());
 
         //save newUser to users List
         users.add(newUser);
-        
+
         //Display successful login message
-        System.out.println(newUser.getUsername()+ " has been successfully register.");
-        
+        System.out.println(newUser.getUsername() + " has been successfully registered.");
 
     }
-    
+
     //login user
-    public void loginUser(){
-        
+    public void loginUser() {
+
     }
-    
+
     //update Profile
-    public void updateProfile(){
-        
+    public void updateProfile() {
+
     }
-    
+
     //return user profile
-    public User getUserProfile(){
+    public User getUserProfile() {
         return null;
     }
-    
+
+    public List<User> getAllUsers() {
+        return users;
+    }
+
 }
